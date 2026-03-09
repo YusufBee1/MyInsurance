@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyInsurance | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glow-text { text-shadow: 0 0 15px rgba(45, 212, 191, 0.4); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="glass max-w-lg w-full p-8 rounded-2xl shadow-2xl text-center transform transition-all">
+        <h1 class="text-3xl font-extrabold tracking-tight mb-6 text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500">Your Vault</h1>
+        
+        <div class="mb-8 border-b border-slate-700/50 pb-6">
+            <p class="text-slate-400 text-xs uppercase tracking-widest mb-1 font-semibold">Authenticated As</p>
+            <p class="text-lg font-medium text-slate-200">{{ email }}</p>
+        </div>
+
+        <div class="bg-slate-800/40 rounded-xl p-8 border border-slate-700/50 mb-8 shadow-inner">
+            <p class="text-slate-400 text-sm uppercase tracking-widest mb-4 font-semibold">Renewal Countdown</p>
+            
+            <div class="text-7xl font-black text-teal-400 glow-text mb-2 tracking-tighter">
+                {{ days }} <span class="text-2xl text-slate-500 font-normal tracking-normal ml-[-10px]">days</span>
+            </div>
+            
+            {% if days <= 20 %}
+            <div class="mt-6 inline-block bg-rose-500/10 border border-rose-500/30 rounded-lg px-4 py-2 text-rose-400 text-sm font-semibold">
+                🚨 Action Required: We are actively shopping your policy to agents.
+            </div>
+            {% else %}
+            <div class="mt-6 inline-block bg-teal-500/10 border border-teal-500/30 rounded-lg px-4 py-2 text-teal-400 text-sm font-semibold">
+                🛡️ You're secure. We'll sound the alarm at the 20-day mark.
+            </div>
+            {% endif %}
+        </div>
+
+        <a href="/" class="inline-block text-sm font-medium text-slate-500 hover:text-teal-400 transition-colors duration-200">
+            ← Upload another policy
+        </a>
+    </div>
+
+</body>
+</html>

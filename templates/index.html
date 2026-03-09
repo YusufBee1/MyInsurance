@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyInsurance | Zero Retention</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="glass max-w-lg w-full p-8 rounded-2xl shadow-2xl text-center">
+        <h1 class="text-4xl font-extrabold tracking-tight mb-2 text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500">MyInsurance</h1>
+        <p class="text-slate-400 mb-8 font-light">Upload your policy. We extract the renewal date in-memory and vaporize the file. Zero retention. 100% leverage.</p>
+        
+        <form action="/upload" method="POST" enctype="multipart/form-data" class="space-y-6">
+            <div class="text-left">
+                <label class="block text-sm font-medium text-slate-300 mb-1">Your Email</label>
+                <input type="email" name="email" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal-500 transition">
+            </div>
+            
+            <div class="text-left">
+                <label class="block text-sm font-medium text-slate-300 mb-1">Declarations Page (PDF)</label>
+                <input type="file" name="file" accept="application/pdf" required class="w-full text-slate-400 file:mr-4 file:py-3 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-teal-500 file:text-slate-900 hover:file:bg-teal-400 cursor-pointer">
+            </div>
+            
+            <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-400 hover:to-blue-500 text-white font-bold py-3 px-4 rounded-lg shadow-lg transform transition hover:-translate-y-0.5">
+                Extract & Shred Document
+            </button>
+        </form>
+        <p class="mt-6 text-xs text-slate-500">We read your date, not your diary.</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+pdfplumber
+apscheduler
+resend
+python-dotenv
+sqlalchemy
